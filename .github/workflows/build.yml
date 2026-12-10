@@ -85,7 +85,7 @@ jobs:
           # 5. AndroidManifest.xml
           cat << 'EOF' > app/src/main/AndroidManifest.xml
           <?xml version="1.0" encoding="utf-8"?>
-          <manifest xmlns:android="http://android.com">
+          <manifest xmlns:android="http://schemas.android.com/apk/res/android">
               <uses-permission android:name="android.permission.INTERNET" />
               <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
               <uses-permission android:name="android.permission.ACCESS_WIFI_STATE" />
@@ -112,7 +112,7 @@ jobs:
           # 6. activity_main.xml
           cat << 'EOF' > app/src/main/res/layout/activity_main.xml
           <?xml version="1.0" encoding="utf-8"?>
-          <LinearLayout xmlns:android="http://android.com"
+         <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
               android:layout_width="match_parent"
               android:layout_height="match_parent"
               android:orientation="vertical"
@@ -404,20 +404,24 @@ override fun onBackPressed() {
 if (webView.canGoBack()) webView.goBack() else super.onBackPressed()
 }
 }
-EOF
-- name: Set up JDK 17
-uses: actions/setup-java@v4
-with:
-java-version: '17'
-distribution: 'temurin'
-- name: Setup Gradle
-uses: gradle/actions/setup-gradle@v3
-with:
-gradle-version: '8.4'
-- name: Build Debug APK
-run: gradle assembleDebug
-- name: Upload APK
-uses: actions/upload-artifact@v4
-with:
-name: Atul-Electronics-Bell-App
-path: app/build/outputs/apk/debug/app-debug.apk
+          EOF
+
+      - name: Set up JDK 17
+        uses: actions/setup-java@v4
+        with:
+          java-version: '17'
+          distribution: 'temurin'
+
+      - name: Setup Gradle
+        uses: gradle/actions/setup-gradle@v3
+        with:
+          gradle-version: '8.4'
+
+      - name: Build Debug APK
+        run: gradle assembleDebug
+
+      - name: Upload APK
+        uses: actions/upload-artifact@v4
+        with:
+          name: Atul-Electronics-Bell-App
+          path: app/build/outputs/apk/debug/app-debug.apk
